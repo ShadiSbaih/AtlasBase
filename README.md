@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**A modern, developer-centric Backend-as-a-Service (BaaS) built on PostgreSQL.**
+**High-Performance Developer Cloud for PostgreSQL.**
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
@@ -12,7 +12,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC.svg)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 
-*Build in a weekend. Scale to millions. Start your project with a serverless Postgres database, instant REST APIs, WebSockets, Auth, Storage, and a fully typed JavaScript SDK — all from a single unified dashboard.*
+*Production Postgres, Instant APIs & Realtime Streams without the boilerplate. Deploy dedicated serverless PostgreSQL clusters with automated schema-to-REST generation, sub-millisecond WebSocket channels, turnkey access control, and object storage — unified in a modern developer workspace.*
 
 </div>
 
