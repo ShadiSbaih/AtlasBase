@@ -13,15 +13,20 @@ async function refreshSession(
   const apiUrl = process.env.API_URL;
   if (!apiUrl) return false;
 
-  const refreshRes = await fetch(`${apiUrl}/auth/refresh`, {
-    method: 'POST',
-    headers: { Cookie: `${COOKIE_KEYS.REFRESH_TOKEN}=${refreshToken}` },
-  });
+  try {
+    const refreshRes = await fetch(`${apiUrl}/auth/refresh`, {
+      method: 'POST',
+      headers: { Cookie: `${COOKIE_KEYS.REFRESH_TOKEN}=${refreshToken}` },
+    });
 
-  if (!refreshRes.ok) return false;
+    if (!refreshRes.ok) return false;
 
-  applyAuthCookiesToResponse(response, refreshRes.headers.getSetCookie());
-  return true;
+    applyAuthCookiesToResponse(response, refreshRes.headers.getSetCookie());
+    return true;
+  } catch (error) {
+    console.warn('Session refresh failed (API may be offline or unreachable):', error);
+    return false;
+  }
 }
 
 export async function proxy(request: NextRequest) {

@@ -30,36 +30,43 @@ export async function authAction(
 
   let res: Response;
 
-  switch (intent) {
-    case AUTH_INTENT.LOGIN: {
-      res = await fetch(`${process.env.API_URL}/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
+  try {
+    switch (intent) {
+      case AUTH_INTENT.LOGIN: {
+        res = await fetch(`${process.env.API_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
 
-      if (!res.ok) {
-        const body = await res.json();
-        return { error: body.message ?? 'Login failed' };
+        if (!res.ok) {
+          const body = await res.json();
+          return { error: body.message ?? 'Login failed' };
+        }
+
+        break;
       }
 
-      break;
-    }
+      case AUTH_INTENT.REGISTER: {
+        res = await fetch(`${process.env.API_URL}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
 
-    case AUTH_INTENT.REGISTER: {
-      res = await fetch(`${process.env.API_URL}/auth/register`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
+        if (!res.ok) {
+          const body = await res.json();
+          return { error: body.message ?? 'Registration failed' };
+        }
 
-      if (!res.ok) {
-        const body = await res.json();
-        return { error: body.message ?? 'Registration failed' };
+        break;
       }
-
-      break;
     }
+  } catch (error) {
+    console.warn('Auth request failed (API may be offline):', error);
+    return {
+      error: 'Unable to connect to the backend server. Please verify the API is running.',
+    };
   }
 
   await applyAuthCookiesFromResponse(res!);
