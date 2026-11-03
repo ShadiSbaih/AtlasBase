@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Container with subtle boundary -->
+  <rect width="32" height="32" rx="7" fill="#151515" stroke="#333333" stroke-width="1.2"/>
+  
+  <!-- Left Architectural Pylon -->
+  <path d="M16 5.5L7 26.5H11.5L14.2 19.5H16V5.5Z" fill="#FFFFFF"/>
+  
+  <!-- Right Architectural Pylon -->
+  <path d="M16 5.5V19.5H17.8L20.5 26.5H25L16 5.5Z" fill="#9CA3AF"/>
+  
+  <!-- High-Velocity Prism Crossbar (Electric Lime) -->
+  <path d="M11.2 18H20.8L18.8 22.5H13.2L11.2 18Z" fill="#FAFF69"/>
+  
+  <!-- Core Apex Cut -->
+  <path d="M16 9.5L17.8 15H14.2L16 9.5Z" fill="#151515"/>
+</svg>
