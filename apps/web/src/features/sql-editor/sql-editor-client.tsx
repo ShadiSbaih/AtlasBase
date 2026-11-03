@@ -104,8 +104,28 @@ export function SqlEditorClient({
     [sql, orgSlug, projectSlug],
   );
 
-  const handleEditorMount: OnMount = (editorInstance) => {
+  const handleEditorMount: OnMount = (editorInstance, monaco) => {
     editorRef.current = editorInstance;
+    monaco.editor.defineTheme('atlas-dark', {
+      base: 'vs-dark',
+      inherit: true,
+      rules: [
+        { token: 'keyword', foreground: 'faff69', fontStyle: 'bold' },
+        { token: 'string', foreground: 'e5e7eb' },
+        { token: 'number', foreground: 'fbff46' },
+        { token: 'comment', foreground: 'a0a0a0', fontStyle: 'italic' },
+      ],
+      colors: {
+        'editor.background': '#151515',
+        'editor.foreground': '#e5e7eb',
+        'editorLineNumber.foreground': '#414141',
+        'editorLineNumber.activeForeground': '#faff69',
+        'editorCursor.foreground': '#faff69',
+        'editor.selectionBackground': '#282828',
+        'editor.inactiveSelectionBackground': '#1f1f1c',
+      },
+    });
+    monaco.editor.setTheme('atlas-dark');
 
     editorInstance.addCommand(2048 | 3, () => void runQuery());
   };
@@ -150,7 +170,7 @@ export function SqlEditorClient({
                 value={sql}
                 onChange={(v) => setSql(v ?? '')}
                 onMount={handleEditorMount}
-                theme="vs"
+                theme="vs-dark"
                 className="absolute inset-0"
                 options={{
                   minimap: { enabled: false },
