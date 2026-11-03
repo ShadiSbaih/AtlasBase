@@ -5,6 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Link from 'next/link';
+import { Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -23,6 +24,7 @@ import { Input } from '@/components/ui/input';
 import { authAction } from '@/features/auth/action';
 import { AUTH_INTENT } from '@/features/auth/constants';
 import { registerSchema } from '@/features/auth/client.schema';
+import { BrandLogo } from '@/components/brand-logo';
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
@@ -35,11 +37,15 @@ export default function RegisterPage() {
   });
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-muted/40 px-4 py-12">
-      <Card className="w-full max-w-md shadow-sm">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-[#151515] px-4 py-12 font-sans selection:bg-[#faff69] selection:text-[#151515]">
+      <Link href="/" className="flex items-center gap-2 mb-8 group">
+        <BrandLogo size={32} withWordmark wordmarkClassName="text-2xl" />
+      </Link>
+
+      <Card className="w-full max-w-md border border-[#3a3a3a] bg-[#1f1f1c] text-[#ffffff] rounded-[8px] shadow-none">
         <CardHeader>
-          <CardTitle>Create an account</CardTitle>
-          <CardDescription>Start building with AtlasBase</CardDescription>
+          <CardTitle className="text-xl font-bold text-[#ffffff]">Create Developer Account</CardTitle>
+          <CardDescription className="text-sm text-[#a0a0a0]">Start provisioning serverless PostgreSQL projects with zero setup fees</CardDescription>
         </CardHeader>
         <CardContent>
           {state.error && (
@@ -62,14 +68,16 @@ export default function RegisterPage() {
                 name="name"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="register-name">Name</FieldLabel>
+                  <Field data-invalid={fieldState.invalid} className="space-y-1.5">
+                    <FieldLabel htmlFor="register-name" className="text-xs font-mono tracking-wider text-[#a0a0a0] uppercase">Name</FieldLabel>
                     <Input
                       {...field}
                       id="register-name"
                       type="text"
                       autoComplete="name"
+                      placeholder="Jane Developer"
                       aria-invalid={fieldState.invalid}
+                      className="h-10 rounded-[4px] border border-[#414141] bg-[#151515] px-3 font-mono text-sm text-[#ffffff] placeholder:text-[#a0a0a0]/60 focus-visible:border-[#faff69] focus-visible:ring-0"
                     />
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
@@ -82,14 +90,16 @@ export default function RegisterPage() {
                 name="email"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="login-email">Email</FieldLabel>
+                  <Field data-invalid={fieldState.invalid} className="space-y-1.5">
+                    <FieldLabel htmlFor="register-email" className="text-xs font-mono tracking-wider text-[#a0a0a0] uppercase">Email</FieldLabel>
                     <Input
                       {...field}
-                      id="login-email"
+                      id="register-email"
                       type="email"
                       autoComplete="email"
+                      placeholder="developer@example.com"
                       aria-invalid={fieldState.invalid}
+                      className="h-10 rounded-[4px] border border-[#414141] bg-[#151515] px-3 font-mono text-sm text-[#ffffff] placeholder:text-[#a0a0a0]/60 focus-visible:border-[#faff69] focus-visible:ring-0"
                     />
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
@@ -102,14 +112,16 @@ export default function RegisterPage() {
                 name="password"
                 control={form.control}
                 render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="login-password">Password</FieldLabel>
+                  <Field data-invalid={fieldState.invalid} className="space-y-1.5">
+                    <FieldLabel htmlFor="register-password" className="text-xs font-mono tracking-wider text-[#a0a0a0] uppercase">Password</FieldLabel>
                     <Input
                       {...field}
-                      id="login-password"
+                      id="register-password"
                       type="password"
-                      autoComplete="current-password"
+                      autoComplete="new-password"
+                      placeholder="••••••••••••"
                       aria-invalid={fieldState.invalid}
+                      className="h-10 rounded-[4px] border border-[#414141] bg-[#151515] px-3 font-mono text-sm text-[#ffffff] placeholder:text-[#a0a0a0]/60 focus-visible:border-[#faff69] focus-visible:ring-0"
                     />
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
@@ -125,7 +137,7 @@ export default function RegisterPage() {
               value={AUTH_INTENT.REGISTER}
               disabled={isPending}
               size="lg"
-              className="w-full"
+              className="h-10 w-full rounded-[8px] bg-[#faff69] font-semibold text-[#151515] hover:bg-[#fbff46] transition-colors"
             >
               {isPending ? 'Creating account...' : 'Create Account'}
             </Button>
@@ -133,18 +145,18 @@ export default function RegisterPage() {
 
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t" />
+              <div className="w-full border-t border-[#3a3a3a]" />
             </div>
-            <div className="relative flex justify-center text-xs text-muted-foreground bg-card px-2">
+            <div className="relative flex justify-center text-xs font-mono uppercase tracking-wider text-[#a0a0a0] bg-[#1f1f1c] px-3">
               or continue with
             </div>
           </div>
 
           <div className="space-y-3">
-            <Button variant="outline" size="lg" className="w-full" asChild>
+            <Button variant="outline" size="lg" className="h-10 w-full rounded-[8px] border border-[#3a3a3a] bg-[#151515] text-[#e5e7eb] hover:bg-[#282828] hover:text-[#ffffff] transition-colors" asChild>
               <a
                 href={`${process.env.NEXT_PUBLIC_API_URL}/auth/google`}
-                className="inline-flex items-center justify-center gap-2"
+                className="inline-flex items-center justify-center gap-2 text-sm"
               >
                 <svg className="size-4 shrink-0" viewBox="0 0 24 24">
                   <path
@@ -168,10 +180,10 @@ export default function RegisterPage() {
               </a>
             </Button>
 
-            <Button variant="outline" size="lg" className="w-full" asChild>
+            <Button variant="outline" size="lg" className="h-10 w-full rounded-[8px] border border-[#3a3a3a] bg-[#151515] text-[#e5e7eb] hover:bg-[#282828] hover:text-[#ffffff] transition-colors" asChild>
               <a
                 href={`${process.env.NEXT_PUBLIC_API_URL}/auth/github`}
-                className="inline-flex items-center justify-center gap-2"
+                className="inline-flex items-center justify-center gap-2 text-sm"
               >
                 <svg
                   className="size-4 shrink-0"
@@ -185,11 +197,11 @@ export default function RegisterPage() {
             </Button>
           </div>
 
-          <p className="text-center text-sm text-muted-foreground mt-6">
-            Don&apos;t have an account?{' '}
+          <p className="text-center text-xs font-mono text-[#a0a0a0] mt-6">
+            Already have an account?{' '}
             <Link
               href="/login"
-              className="font-medium text-foreground hover:underline"
+              className="text-[#faff69] hover:underline"
             >
               Sign in
             </Link>
