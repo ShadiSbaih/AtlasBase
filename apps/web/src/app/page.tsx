@@ -1,322 +1,392 @@
-'use client';
-
-import { useState } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  Database,
-  ShieldCheck,
-  Radio,
-  FolderOpen,
-  Code2,
-  Terminal,
+  ArrowDownRight,
   ArrowRight,
-  Copy,
+  ArrowUpRight,
+  Braces,
   Check,
+  Code2,
+  Database,
+  FolderOpen,
+  KeyRound,
+  Radio,
+  ShieldCheck,
+  Terminal,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/brand-logo';
-import { SplashLoader } from '@/components/splash-loader';
+import { CopyInstallCommand } from '@/components/copy-install-command';
 
-const features = [
-  {
-    icon: Database,
-    title: 'PostgreSQL Database Engine',
-    description:
-      'Full, standard PostgreSQL with connection pooling, visual schema editor, and direct SQL execution. No dialect compromises or vendor lock-in.',
-    exploreText: 'View database architecture →',
-  },
+export const metadata: Metadata = {
+  title: 'The developer workspace for PostgreSQL',
+  description:
+    'Build on standard PostgreSQL with generated REST APIs, realtime updates, authentication, and object storage in one developer workspace.',
+};
+
+const capabilities = [
   {
     icon: Code2,
-    title: 'Instant Type-Safe REST APIs',
+    title: 'REST APIs',
     description:
-      'Automated CRUD endpoints generated dynamically for every relation in your schema, complete with granular filtering, ordering, pagination, and scoped keys.',
-    exploreText: 'Explore REST endpoints →',
+      'CRUD endpoints come from your schema, with filtering, ordering, and pagination built in.',
   },
   {
     icon: Radio,
-    title: 'Realtime WebSocket Channels',
+    title: 'Realtime',
     description:
-      'Subscribe to live database mutations with low latency. Stream INSERT, UPDATE, and DELETE events isolated by table and client authority.',
-    exploreText: 'Inspect realtime channels →',
-  },
-  {
-    icon: FolderOpen,
-    title: 'High-Throughput Object Storage',
-    description:
-      'Provision public or private asset buckets with fine-grained access policies, direct presigned uploads, and ultra-fast edge delivery.',
-    exploreText: 'Configure storage buckets →',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Turnkey Auth & Access Control',
-    description:
-      'Production-grade identity management with JWT token rotation, session tokens, OAuth providers, and cryptographically signed anon and service keys.',
-    exploreText: 'Review auth policies →',
-  },
-  {
-    icon: Terminal,
-    title: 'Interactive SQL Workbench',
-    description:
-      'Embedded query studio powered by Monaco. Execute arbitrary DDL and DML queries with syntax highlighting, schema introspection, and execution history.',
-    exploreText: 'Launch SQL editor →',
+      'Subscribe to table changes over WebSockets and keep connected clients up to date.',
   },
 ];
 
-export default function Home() {
-  const [copiedCli, setCopiedCli] = useState(false);
+const supportingTools = [
+  {
+    icon: ShieldCheck,
+    title: 'Authentication',
+    description: 'Manage project users, OAuth providers, and access rules.',
+  },
+  {
+    icon: FolderOpen,
+    title: 'Object storage',
+    description: 'Organize files in public or private buckets.',
+  },
+  {
+    icon: Braces,
+    title: 'TypeScript SDK',
+    description: 'Use one client for queries, auth, realtime, and files.',
+  },
+];
 
-  const handleCopyCli = async () => {
-    try {
-      await navigator.clipboard.writeText('npx atlasbase init');
-      setCopiedCli(true);
-      setTimeout(() => setCopiedCli(false), 2000);
-    } catch {
-      // clipboard write fallback
-    }
-  };
+const faqs = [
+  {
+    question: 'Does AtlasBase use standard PostgreSQL?',
+    answer:
+      'Yes. AtlasBase is built around PostgreSQL, so you can work with familiar SQL and relational tables.',
+  },
+  {
+    question: 'Do I need to build my own CRUD API?',
+    answer:
+      'AtlasBase generates REST endpoints for your project tables. The endpoints support common filters, ordering, and pagination.',
+  },
+  {
+    question: 'Can I still write SQL directly?',
+    answer:
+      'Yes. The SQL workbench lets you run queries and manage your schema directly.',
+  },
+  {
+    question: 'Can I self-host AtlasBase?',
+    answer:
+      'Yes. AtlasBase is designed to be self-hosted, and its JavaScript SDK can also connect to your project from an app.',
+  },
+  {
+    question: 'What can I do with the JavaScript SDK?',
+    answer:
+      'The SDK supports database queries, authentication, realtime subscriptions, and storage operations from JavaScript or TypeScript.',
+  },
+];
 
+function ProjectPreview() {
   return (
-    <div className="min-h-screen bg-[#151515] text-[#e5e7eb] font-sans selection:bg-[#faff69] selection:text-[#151515] flex flex-col justify-between">
-      {/* Premium Startup Splash Overlay */}
-      <SplashLoader />
+    <figure className="project-preview" aria-label="AtlasBase project preview">
+      <div className="preview-chrome">
+        <div className="preview-window-dots" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="preview-path">
+          <span>atlasbase</span>
+          <span className="preview-path-divider">/</span>
+          <span>field-notes</span>
+        </div>
+        <span className="preview-chrome-label">Workspace</span>
+      </div>
 
-      {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-50 h-16 border-b border-[#3a3a3a] bg-[#151515]/95 backdrop-blur-xs">
-        <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-6">
-          <div className="flex items-center gap-10">
-            {/* Wordmark Logo */}
-            <Link href="/" className="flex items-center gap-2 group">
-              <BrandLogo size={26} withWordmark />
-            </Link>
+      <div className="preview-workspace">
+        <div className="preview-rail" aria-hidden="true">
+          <div className="preview-rail-logo">
+            <BrandLogo size={23} />
+          </div>
+          <span className="preview-rail-item preview-rail-item-active">
+            <Database size={14} />
+            Database
+          </span>
+          <span className="preview-rail-item">
+            <Code2 size={14} />
+            API
+          </span>
+          <span className="preview-rail-item">
+            <Radio size={14} />
+            Realtime
+          </span>
+          <span className="preview-rail-item">
+            <KeyRound size={14} />
+            Auth
+          </span>
+        </div>
 
-            {/* Nav links */}
-            <nav className="hidden items-center gap-8 text-[14px] font-medium text-[#a0a0a0] md:flex">
-              <Link
-                href="/coming-soon?feature=product"
-                className="hover:text-[#ffffff] transition-colors"
-              >
-                Product
-              </Link>
-              <Link
-                href="/coming-soon?feature=developers"
-                className="hover:text-[#ffffff] transition-colors"
-              >
-                Developers
-              </Link>
-              <Link
-                href="/coming-soon?feature=pricing"
-                className="hover:text-[#ffffff] transition-colors"
-              >
-                Pricing
-              </Link>
-              <Link
-                href="/coming-soon?feature=docs"
-                className="hover:text-[#ffffff] transition-colors"
-              >
-                Docs
-              </Link>
-            </nav>
+        <div className="preview-main">
+          <div className="preview-heading">
+            <div>
+              <p className="preview-breadcrumb">Database / Tables</p>
+              <h2>field-notes</h2>
+            </div>
+            <span className="preview-project-chip">
+              <span className="preview-status-dot" />
+              Project
+            </span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <Link
-              href="/login"
-              className="text-[14px] font-medium text-[#dfdfdf] hover:text-[#ffffff] transition-colors px-2 py-1"
-            >
-              Sign in
-            </Link>
-            <Link
-              href="/register"
-              className="rounded-[8px] bg-[#faff69] px-4 py-2 text-[14px] font-semibold text-[#151515] shadow-xs hover:bg-[#fbff46] transition-colors"
-            >
-              Start free trial
+          <div className="preview-table-wrap">
+            <div className="preview-table-title">
+              <div className="preview-table-name">
+                <Database size={14} />
+                <span>public.tasks</span>
+              </div>
+              <span>3 columns</span>
+            </div>
+            <table className="preview-table">
+              <thead>
+                <tr>
+                  <th>id</th>
+                  <th>title</th>
+                  <th>status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="preview-cell-muted">01</td>
+                  <td>Sketch schema</td>
+                  <td><span className="preview-state preview-state-active">in progress</span></td>
+                </tr>
+                <tr>
+                  <td className="preview-cell-muted">02</td>
+                  <td>Wire the API</td>
+                  <td><span className="preview-state">queued</span></td>
+                </tr>
+                <tr>
+                  <td className="preview-cell-muted">03</td>
+                  <td>Stream updates</td>
+                  <td><span className="preview-state">queued</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="preview-flow" aria-hidden="true">
+            <span />
+          </div>
+
+          <div className="preview-destinations">
+            <div className="preview-destination">
+              <span className="destination-icon"><Code2 size={15} /></span>
+              <span><strong>REST API</strong><small>Generated from schema</small></span>
+              <Check size={14} className="destination-check" />
+            </div>
+            <div className="preview-destination">
+              <span className="destination-icon"><Radio size={15} /></span>
+              <span><strong>Realtime</strong><small>Table change events</small></span>
+              <Check size={14} className="destination-check" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figcaption className="preview-caption">
+        <span><span className="preview-status-dot" /> Your schema is the starting point</span>
+        <span>PostgreSQL <span aria-hidden="true">·</span> API <span aria-hidden="true">·</span> Realtime</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className="landing-page">
+      <header className="landing-header">
+        <div className="landing-container header-inner">
+          <Link href="/" className="brand-link" aria-label="AtlasBase home">
+            <BrandLogo size={30} withWordmark />
+          </Link>
+
+          <nav className="desktop-nav" aria-label="Main navigation">
+            <Link href="#platform">Platform</Link>
+            <Link href="#features">Features</Link>
+            <Link href="#faq">FAQs</Link>
+            <Link href="/coming-soon?feature=docs">Docs</Link>
+          </nav>
+
+          <div className="header-actions">
+            <Link href="/login" className="sign-in-link">Sign in</Link>
+            <Link href="/register" className="button button-primary header-cta">
+              Get started <ArrowUpRight size={15} />
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1">
-        {/* Hero Section: Centered & Minimalist */}
-        <section className="relative isolate overflow-hidden px-6 pt-20 pb-20 sm:pt-28 sm:pb-32">
-          {/* Subtle Ambient Radial Glow in Electric Lime */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[360px] sm:w-[820px] sm:h-[460px] bg-[#faff69]/[0.055] blur-[140px] rounded-full -z-10"
-          />
-
-          <div className="mx-auto max-w-[940px] text-center flex flex-col items-center">
-            {/* Announcement / Status Pill Badge */}
-            <Link
-              href="/coming-soon?feature=v1"
-              className="inline-flex items-center gap-2 rounded-full border border-[#3a3a3a] bg-[#1f1f1c]/90 px-3.5 py-1 text-xs text-[#a0a0a0] backdrop-blur-xs transition-colors hover:border-[#faff69]/40 hover:text-[#ffffff] group mb-8"
-            >
-              <span className="flex h-1.5 w-1.5 rounded-full bg-[#faff69]" />
-              <span className="font-mono font-medium text-[#faff69]">AtlasBase 1.0</span>
-              <span className="text-[#a0a0a0]">is now live</span>
-              <ArrowRight size={12} className="text-[#a0a0a0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#faff69]" />
-            </Link>
-
-            {/* Display Headline */}
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#ffffff] tracking-tight leading-[1.08] text-balance">
-              Production Postgres.
-              <br />
-              Instant APIs &amp;{' '}
-              <span className="text-[#faff69]">Realtime Streams</span>.
+      <main>
+        <section className="landing-container hero-section" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="eyebrow-mark" /> The developer workspace for PostgreSQL</p>
+            <h1 id="hero-title">
+              Postgres at the core.
+              <span>The rest comes connected.</span>
             </h1>
-
-            {/* Subtext: Concise 1-2 sentence description */}
-            <p className="mt-6 text-[17px] sm:text-[19px] leading-[1.6] text-[#bcbcbb] max-w-2xl text-balance">
-              Deploy dedicated PostgreSQL clusters with automated schema-to-REST generation,
-              sub-millisecond WebSocket channels, and turnkey access control — zero boilerplate.
+            <p className="hero-description">
+              Shape your schema in a visual editor or SQL. Build on generated REST APIs,
+              realtime updates, authentication, and storage from one project.
             </p>
-
-            {/* CTA Row */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/register"
-                className="inline-flex items-center gap-2 rounded-[8px] bg-[#faff69] px-6 py-3 text-[15px] sm:text-[16px] font-semibold text-[#151515] shadow-xs hover:bg-[#fbff46] transition-colors"
-              >
-                <span>Deploy Free Project</span>
-                <ArrowRight size={16} />
+            <div className="hero-actions">
+              <Link href="/register" className="button button-primary button-large">
+                Create your account <ArrowRight size={17} />
               </Link>
+              <CopyInstallCommand />
+            </div>
+            <div className="hero-notes" aria-label="Platform capabilities">
+              <span><Check size={14} /> Standard PostgreSQL</span>
+              <span><Check size={14} /> Self-hostable</span>
+              <span><Check size={14} /> TypeScript SDK</span>
+            </div>
+          </div>
 
-              <button
-                type="button"
-                onClick={handleCopyCli}
-                className="inline-flex items-center gap-3 rounded-[8px] border border-[#3a3a3a] bg-[#1f1f1c] px-4 py-3 font-mono text-[13px] sm:text-[14px] text-[#e5e7eb] hover:border-[#525252] hover:bg-[#282828] transition-colors cursor-pointer group"
-                title="Copy command to clipboard"
-              >
-                <span className="text-[#a0a0a0] select-none">$</span>
-                <span>npx atlasbase init</span>
-                <span className="ml-1 flex items-center text-[#a0a0a0] group-hover:text-[#faff69] transition-colors">
-                  {copiedCli ? (
-                    <Check size={15} className="text-[#faff69]" />
-                  ) : (
-                    <Copy size={15} />
-                  )}
-                </span>
-              </button>
+          <div className="hero-artifact">
+            <div className="artifact-index" aria-hidden="true"><span>01</span><i /></div>
+            <ProjectPreview />
+            <span className="artifact-note"><ArrowDownRight size={15} /> One schema, ready to build on</span>
+          </div>
+        </section>
+
+        <section className="platform-section" id="platform" aria-labelledby="platform-title">
+          <div className="landing-container platform-layout">
+            <div className="platform-copy">
+              <p className="section-kicker">The AtlasBase approach</p>
+              <h2 id="platform-title">A backend that works from the data outward.</h2>
+              <p>
+                Keep PostgreSQL at the center of your project. AtlasBase brings the tools around it
+                into one place, so the path from schema to application stays easy to follow.
+              </p>
+            </div>
+
+            <div className="platform-steps">
+              <article className="platform-step">
+                <span className="step-icon"><Database size={18} /></span>
+                <div><h3>Start with your schema</h3><p>Use the table editor or write SQL directly.</p></div>
+                <span className="step-number">01</span>
+              </article>
+              <article className="platform-step">
+                <span className="step-icon"><Code2 size={18} /></span>
+                <div><h3>Build on generated APIs</h3><p>Work with your tables through REST or the SDK.</p></div>
+                <span className="step-number">02</span>
+              </article>
+              <article className="platform-step">
+                <span className="step-icon"><Radio size={18} /></span>
+                <div><h3>Keep clients in sync</h3><p>Stream table changes to connected apps.</p></div>
+                <span className="step-number">03</span>
+              </article>
             </div>
           </div>
         </section>
 
-        {/* Feature Cards Section */}
-        <section className="mx-auto max-w-[1200px] px-6 py-24 sm:py-28">
-          <div className="mb-12">
-            <span className="text-[12px] font-semibold tracking-[0.1em] text-[#faff69] uppercase font-mono">
-              SYSTEM ARCHITECTURE
-            </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#ffffff]">
-              Enterprise-grade PostgreSQL infrastructure, packaged for developer velocity.
-            </h2>
+        <section className="landing-container features-section" id="features" aria-labelledby="features-title">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">One project, connected tools</p>
+              <h2 id="features-title">The pieces your backend needs.</h2>
+            </div>
+            <p>Use one developer workspace to move from your database to the rest of your application.</p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature) => {
-              const Icon = feature.icon;
-              return (
-                <div
-                  key={feature.title}
-                  className="rounded-[8px] border border-[#3a3a3a] bg-[#1f1f1c] p-7 flex flex-col justify-between"
-                >
-                  <div>
-                    {/* 56px square with lime-outlined icon (2px stroke #faff69) */}
-                    <div className="h-14 w-14 rounded-[8px] border border-[#3a3a3a] bg-[#151515] flex items-center justify-center text-[#faff69] mb-6">
-                      <Icon size={24} strokeWidth={2} />
+          <div className="capability-layout">
+            <article className="database-capability">
+              <div className="capability-topline">
+                <span className="capability-icon"><Database size={19} /></span>
+                <span className="capability-label">The source of truth</span>
+              </div>
+              <h3>PostgreSQL, with room to work your way.</h3>
+              <p>Inspect and shape your schema visually, or open the SQL workbench when you want direct control.</p>
+              <div className="sql-window" aria-label="Example SQL query">
+                <div className="sql-window-bar"><span><Terminal size={13} /> query.sql</span><span>PostgreSQL</span></div>
+                <pre><code><span className="sql-keyword">select</span> id, title, status{ '\n' }<span className="sql-keyword">from</span> public.tasks{ '\n' }<span className="sql-keyword">order by</span> created_at <span className="sql-keyword">desc</span>;</code></pre>
+                <div className="sql-window-foot"><span>SQL workbench</span><span className="sql-foot-mark"><Check size={12} /> Ready for your query</span></div>
+              </div>
+            </article>
+
+            <div className="capability-stack">
+              {capabilities.map((capability) => {
+                const Icon = capability.icon;
+                return (
+                  <article className="capability-brief" key={capability.title}>
+                    <div className="capability-brief-heading">
+                      <span className="capability-icon"><Icon size={18} /></span>
+                      <h3>{capability.title}</h3>
                     </div>
+                    <p>{capability.description}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
 
-                    <h3 className="text-[20px] font-semibold text-[#ffffff] tracking-tight">
-                      {feature.title}
-                    </h3>
-
-                    <p className="mt-3 text-[14px] leading-[1.5] text-[#dfdfdf]">
-                      {feature.description}
-                    </p>
-                  </div>
-
-                  {/* Lime link footer */}
-                  <div className="mt-6 pt-4 border-t border-[#282828]">
-                    <Link
-                      href="/coming-soon?feature=docs"
-                      className="text-[14px] font-medium text-[#faff69] hover:underline inline-flex items-center gap-1"
-                    >
-                      {feature.exploreText}
-                    </Link>
-                  </div>
-                </div>
+          <div className="supporting-tools">
+            {supportingTools.map((tool) => {
+              const Icon = tool.icon;
+              return (
+                <article className="supporting-tool" key={tool.title}>
+                  <Icon size={17} />
+                  <div><h3>{tool.title}</h3><p>{tool.description}</p></div>
+                </article>
               );
             })}
           </div>
         </section>
 
-        {/* Final CTA / Install Section */}
-        <section className="mx-auto max-w-[1200px] px-6 pb-24">
-          <div className="rounded-[8px] border border-[#3a3a3a] bg-[#1f1f1c] p-8 sm:p-14 text-center">
-            <span className="text-[12px] font-semibold tracking-[0.1em] text-[#faff69] uppercase font-mono">
-              INSTANT PROVISIONING
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-[#ffffff] tracking-tight">
-              Deploy your{' '}
-              <span className="bg-[#faff69] text-[#151515] px-2 py-0.5 rounded-[4px]">
-                AtlasBase
-              </span>{' '}
-              cloud in seconds.
-            </h2>
-            <p className="mt-4 text-[16px] text-[#dfdfdf] max-w-xl mx-auto">
-              Self-host with full autonomy or connect in milliseconds with our isomorphic TypeScript SDK.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/register"
-                className="rounded-[8px] bg-[#faff69] px-6 py-3 text-[16px] font-semibold text-[#151515] shadow-xs hover:bg-[#fbff46] transition-colors"
-              >
-                Create Developer Account
+        <section className="faq-section" id="faq" aria-labelledby="faq-title">
+          <div className="landing-container faq-layout">
+            <div className="faq-heading">
+              <p className="section-kicker">A few useful answers</p>
+              <h2 id="faq-title">Good to know before you start.</h2>
+              <Link href="/coming-soon?feature=docs" className="text-link">
+                Browse developer docs <ArrowUpRight size={15} />
               </Link>
-              <Link
-                href="/coming-soon?feature=docs"
-                className="rounded-[8px] border border-[#3a3a3a] bg-transparent px-6 py-3 text-[16px] font-semibold text-[#e5e7eb] hover:bg-[#282828] transition-colors"
-              >
-                Read documentation
-              </Link>
+            </div>
+            <div className="faq-list">
+              {faqs.map((faq, index) => (
+                <details className="faq-item" key={faq.question} open={index === 0}>
+                  <summary>{faq.question}<span className="faq-toggle" aria-hidden="true" /></summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
+
+        <section className="landing-container closing-section" aria-labelledby="closing-title">
+          <div className="closing-grid" aria-hidden="true" />
+          <div className="closing-copy">
+            <p className="section-kicker">Your next project starts here</p>
+            <h2 id="closing-title">Bring your data. Build from there.</h2>
+            <p>Open a project workspace for your database, APIs, and realtime features.</p>
+          </div>
+          <Link href="/register" className="button button-primary button-large closing-cta">
+            Create your account <ArrowRight size={17} />
+          </Link>
+        </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[#3a3a3a] bg-[#151515] py-12">
-        <div className="mx-auto max-w-[1200px] px-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div className="flex items-center gap-2">
-              <BrandLogo size={20} withWordmark />
-              <span className="text-[12px] text-[#a0a0a0] ml-2">
-                — High-Performance Developer Cloud for PostgreSQL
-              </span>
-            </div>
-
-            <nav className="flex flex-wrap items-center gap-6 text-[13px] text-[#a0a0a0]">
-              <Link href="/coming-soon?feature=docs" className="hover:text-[#ffffff] transition-colors">
-                Documentation
-              </Link>
-              <Link href="/coming-soon?feature=pricing" className="hover:text-[#ffffff] transition-colors">
-                Pricing
-              </Link>
-              <Link href="/coming-soon?feature=terms" className="hover:text-[#ffffff] transition-colors">
-                Terms of Service
-              </Link>
-              <Link href="/coming-soon?feature=privacy" className="hover:text-[#ffffff] transition-colors">
-                Privacy Policy
-              </Link>
-            </nav>
-          </div>
-
-          <div className="mt-8 border-t border-[#282828] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#a0a0a0]">
-            <span>© {new Date().getFullYear()} AtlasBase. Released under Apache-2.0.</span>
-            <span className="font-mono text-[11px] text-[#a0a0a0]">
-              terminal mode: <span className="text-[#faff69]">online</span>
-            </span>
-          </div>
+      <footer className="landing-footer">
+        <div className="landing-container footer-main">
+          <Link href="/" className="brand-link" aria-label="AtlasBase home"><BrandLogo size={27} withWordmark /></Link>
+          <p>PostgreSQL and the tools around it.</p>
+          <nav aria-label="Footer navigation">
+            <Link href="#platform">Platform</Link>
+            <Link href="#features">Features</Link>
+            <Link href="/coming-soon?feature=docs">Documentation</Link>
+            <Link href="/login">Sign in</Link>
+          </nav>
+        </div>
+        <div className="landing-container footer-bottom">
+          <span>© {new Date().getFullYear()} AtlasBase</span>
+          <span>Released under Apache-2.0</span>
         </div>
       </footer>
     </div>
